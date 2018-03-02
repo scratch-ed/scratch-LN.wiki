@@ -4,6 +4,7 @@
     - string 
 - description: blockly/scratch stuff to generate block
 - converter: function object that is able to generate the xml for this block. (mostly universal block converter, only special cases this will be different)
+- predicate: (optionally) only use the blockconverter when the predicate is true.
 example:
 ```
 {
@@ -13,6 +14,10 @@ example:
         "args": [{"type": "field_dropdown", "name": "FRONT_BACK", "options": [["front", "front"], ["back", "back"]]}],
         "shape": "statement"
     },
-    "converter": universalBlockConverter
+    "converter": universalBlockConverter,
+    "predicate": (ctx,visitor) => {
+            let arg = visitor.getString(ctx.argument[0]);
+            return (arg === 'front' || arg === 'back') ;
+        }
 }
 ```
