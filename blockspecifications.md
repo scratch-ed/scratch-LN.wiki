@@ -5,6 +5,7 @@
 - description: blockly/scratch stuff to generate block
 - converter: function object that is able to generate the xml for this block. (mostly universal block converter, only special cases this will be different)
 - predicate: (optionally) only use the blockconverter when the predicate is true.
+    - atm this has to be defined in order. The order in which the specification are defined deteremine the order in which the predicates are checked. (probably todo)
 example:
 ```
 {
